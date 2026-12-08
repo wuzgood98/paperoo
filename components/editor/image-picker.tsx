@@ -15,16 +15,22 @@ const leaveImageTool = (): void => {
   }
 };
 
+const currentPage = () => {
+  const state = editorStore.getState();
+  return findPage(state.document.pages, state.currentPageId);
+};
+
 /** Adds the image centered on the current page, then returns to Select. */
 const placeImage = async (file: File): Promise<void> => {
-  const state = editorStore.getState();
-  const page = findPage(state.document.pages, state.currentPageId);
-  if (!page) {
-    leaveImageTool();
-    return;
-  }
   try {
     const image = await readImageFile(file);
+    // Look the page up only now: it may have changed while the file loaded,
+    // and addObject puts the image on whichever page is current.
+    const page = currentPage();
+    if (!page) {
+      leaveImageTool();
+      return;
+    }
     const size = fitImageToPage(image, page.width);
     const asset = editorStore.addAsset(image.bytes, image.mimeType);
     editorStore.addObject(
