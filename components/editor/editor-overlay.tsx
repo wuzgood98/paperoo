@@ -132,8 +132,6 @@ export const EditorOverlay = ({
   const [transformingId, setTransformingId] = useState<string | null>(null);
   const [draft, setDraft] = useState<OverlayDraft | null>(null);
   const [previewPoint, setPreviewPoint] = useState<Point | null>(null);
-  const imageInputRef = useRef<HTMLInputElement>(null);
-  const imagePointRef = useRef<Point | null>(null);
   const ocrDragAnchorRef = useRef<string | null>(null);
   const selectedIds = useMemo(
     () => new Set(selectedObjectIds),
@@ -159,26 +157,22 @@ export const EditorOverlay = ({
       pending ? scaleSignaturePoints(pending, SIGNATURE_PLACE_SIZE) : null,
     [pending]
   );
-  const { onPointerMove, onPointerUp, placeImage, toPage } = useOverlayGestures(
-    {
-      boundsRef,
-      drawStyle,
-      gestureRef,
-      highlightColor,
-      imagePointRef,
-      nodeRefs,
-      pageWidth: page.width,
-      placingSignature,
-      redactionFill,
-      rootRef,
-      setDraft,
-      setPreviewPoint,
-      setTransformingId,
-      shapeStyle,
-      tool,
-      zoom,
-    }
-  );
+  const { onPointerMove, onPointerUp, toPage } = useOverlayGestures({
+    boundsRef,
+    drawStyle,
+    gestureRef,
+    highlightColor,
+    nodeRefs,
+    placingSignature,
+    redactionFill,
+    rootRef,
+    setDraft,
+    setPreviewPoint,
+    setTransformingId,
+    shapeStyle,
+    tool,
+    zoom,
+  });
 
   const clearInlineEditing = () => {
     setEditingId(null);
@@ -316,12 +310,6 @@ export const EditorOverlay = ({
           return;
         }
 
-        if (tool === "image") {
-          imagePointRef.current = point;
-          imageInputRef.current?.click();
-          return;
-        }
-
         if (tool === "signature" && pending) {
           editorStore.addObject(
             createSignatureObject(
@@ -421,18 +409,6 @@ export const EditorOverlay = ({
       }}
       ref={rootRef}
     >
-      <input
-        accept="image/png,image/jpeg,image/webp"
-        className="sr-only"
-        onChange={async (event) => {
-          await placeImage(event.target.files);
-          event.target.value = "";
-        }}
-        ref={imageInputRef}
-        // Opened by the image tool, never by Tab.
-        tabIndex={-1}
-        type="file"
-      />
       <PdfAnnotationLayer
         boundsRef={boundsRef}
         gestureRef={gestureRef}
