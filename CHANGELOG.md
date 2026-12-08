@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- Picking the image tool now opens the file picker right away, and the image lands in the middle of the page. Before, you had to click the page first. ([#100])
+
 ## [0.1.0] - 2026-10-28
 
 The first release of Paperoo: a PDF editor that runs in your browser. Your files never leave your device.
@@ -117,3 +121,4 @@ The first release of Paperoo: a PDF editor that runs in your browser. Your files
 [#96]: https://github.com/wuzgood98/paperoo/pull/96
 [#97]: https://github.com/wuzgood98/paperoo/pull/97
 [#98]: https://github.com/wuzgood98/paperoo/pull/98
+[#100]: https://github.com/wuzgood98/paperoo/pull/100

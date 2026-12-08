@@ -1,7 +1,6 @@
 import { useCallback, useLayoutEffect, useRef } from "react";
 import type { Dispatch, PointerEvent, SetStateAction } from "react";
 
-import { toastManager } from "@/components/ui/toast-manager";
 import {
   objectCenter,
   objectWrapperStyle,
@@ -13,7 +12,6 @@ import {
   boundsFromPoints,
   createDrawingObject,
   createHighlightObject,
-  createImageObject,
   createRedactionObject,
   createShapeObject,
   isClickDrag,
@@ -38,7 +36,6 @@ import type {
   Rect,
   ShapeStyleDefaults,
 } from "@/lib/editor/types";
-import { readImageFile } from "@/lib/pdf/image-file";
 
 export type GestureTarget =
   | EditorObject
@@ -113,9 +110,7 @@ export const useOverlayGestures = ({
   drawStyle,
   gestureRef,
   highlightColor,
-  imagePointRef,
   nodeRefs,
-  pageWidth,
   placingSignature,
   redactionFill,
   rootRef,
@@ -130,9 +125,7 @@ export const useOverlayGestures = ({
   drawStyle: DrawStyleDefaults;
   gestureRef: RefBox<Gesture | null>;
   highlightColor: string;
-  imagePointRef: RefBox<Point | null>;
   nodeRefs: RefBox<Map<string, HTMLDivElement>>;
-  pageWidth: number;
   placingSignature: boolean;
   redactionFill: string;
   rootRef: RefBox<HTMLDivElement | null>;
@@ -416,35 +409,5 @@ export const useOverlayGestures = ({
     }
   };
 
-  const placeImage = async (files: FileList | null) => {
-    const file = files?.[0];
-    const point = imagePointRef.current;
-    imagePointRef.current = null;
-    if (!file || !point) {
-      return;
-    }
-    try {
-      const image = await readImageFile(file);
-      const maxWidth = pageWidth * 0.4;
-      const scale = Math.min(1, maxWidth / image.width);
-      const asset = editorStore.addAsset(image.bytes, image.mimeType);
-      editorStore.addObject(
-        createImageObject(
-          point,
-          { height: image.height * scale, width: image.width * scale },
-          asset.id,
-          image.mimeType
-        )
-      );
-    } catch (error) {
-      toastManager.add({
-        description:
-          error instanceof Error ? error.message : "Could not add image.",
-        title: "Image failed",
-        type: "error",
-      });
-    }
-  };
-
-  return { onPointerMove, onPointerUp, placeImage, toPage };
+  return { onPointerMove, onPointerUp, toPage };
 };

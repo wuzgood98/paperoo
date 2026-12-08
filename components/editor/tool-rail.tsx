@@ -15,6 +15,7 @@ import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "@/components/ui/tooltip";
 import { useMdUp } from "@/hooks/use-md-up";
+import { openImagePicker } from "@/lib/editor/image-picker";
 import { editorStore, useEditorStore } from "@/lib/editor/store";
 import { toolTooltip } from "@/lib/editor/tool-keys";
 import type { EditorTool } from "@/lib/editor/types";
@@ -46,6 +47,14 @@ export const ToolRail = () => {
         // Pressing the active tool again would leave no tool selected.
         if (!next) {
           details.cancel();
+          // The image tool has nothing to do on its own but open the dialog.
+          if (tool === "image") {
+            openImagePicker();
+          }
+          return;
+        }
+        if (next === "image") {
+          openImagePicker();
           return;
         }
         editorStore.setTool(next);

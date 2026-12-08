@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { requestDeleteSelection } from "@/components/editor/large-delete";
 import { toastManager } from "@/components/ui/toast-manager";
 import { duplicateSelection } from "@/lib/editor/clipboard";
+import { openImagePicker } from "@/lib/editor/image-picker";
 import { confirmOutput } from "@/lib/editor/output-gate";
 import { pendingSignature } from "@/lib/editor/pending";
 import { editorStore } from "@/lib/editor/store";
@@ -68,6 +69,10 @@ const escapeEditor = (): void => {
 const TOOL_HOTKEYS: HotkeyDefinition[] = TOOL_KEYS.map(({ key, tool }) => ({
   handler: () => {
     if (editorStore.getState().status !== "ready") {
+      return;
+    }
+    if (tool === "image") {
+      openImagePicker();
       return;
     }
     editorStore.setTool(tool);
