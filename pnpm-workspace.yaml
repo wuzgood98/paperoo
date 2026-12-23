@@ -5,3 +5,8 @@ allowBuilds:
   unrs-resolver: true
   msw: false
   tesseract.js: false
+  esbuild: false
+  workerd: false
+
+minimumReleaseAgeExclude:
+  - wrangler@4.177.0

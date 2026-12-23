@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { renderAppIcon } from "@/components/brand/app-icon-image";
 import { appIcons } from "@/lib/app-icons";
 
+export const dynamic = "force-static";
+
 export const dynamicParams = false;
 
 export const generateStaticParams = () =>

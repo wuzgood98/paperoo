@@ -1,4 +1,7 @@
-const DEFAULT_APP_URL = "http://localhost:3000";
+const DEFAULT_APP_URL =
+  process.env.NODE_ENV === "production"
+    ? "https://www.paperoo.app"
+    : "http://localhost:3000";
 
 const trimTrailingSlash = (url: string): string => url.replace(/\/$/u, "");
 

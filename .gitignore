@@ -22,6 +22,9 @@
 /.next/
 /out/
 
+# wrangler (Cloudflare)
+/.wrangler/
+
 # production
 /build
 
