@@ -17,7 +17,7 @@ Video not playing? [Watch the walkthrough](https://x6zhlifrtw.ufs.sh/f/XGGYyzcpF
 
 ## Getting started
 
-Requires Node.js `^20.19.0 || ^22.13.0 || >=24` and [pnpm](https://pnpm.io/).
+Requires Node.js `^22.19.0 || >=24` and [pnpm](https://pnpm.io/).
 
 ```bash
 pnpm install

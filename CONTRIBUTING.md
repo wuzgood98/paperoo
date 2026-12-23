@@ -18,7 +18,7 @@ Open an issue before you start on anything large, so we can agree on the approac
 
 ## Setting up
 
-You need Node.js `^20.19.0 || ^22.13.0 || >=24` and [pnpm](https://pnpm.io/).
+You need Node.js `^22.19.0 || >=24` and [pnpm](https://pnpm.io/).
 
 ```bash
 pnpm install
