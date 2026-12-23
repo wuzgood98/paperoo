@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "paperoo",
+  "compatibility_date": "2026-12-01",
+  // Paperoo is a static site, so there is no Worker script, only files.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+  },
+  // www is the main address. A redirect rule in the Cloudflare dashboard sends
+  // paperoo.app there.
+  "routes": [
+    { "pattern": "www.paperoo.app", "custom_domain": true },
+    { "pattern": "paperoo.app", "custom_domain": true },
+  ],
+  "dev": { "port": 3000 },
+}

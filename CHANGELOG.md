@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Changed
 
 - Picking the image tool now opens the file picker right away, and the image lands in the middle of the page. Before, you had to click the page first. ([#100])
+- Paperoo is now hosted on Cloudflare instead of Vercel, and Cloudflare counts page views, still without cookies. The privacy page says so too.
 
 ## [0.1.0] - 2026-10-28
 

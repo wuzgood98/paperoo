@@ -3,6 +3,8 @@ import type { MetadataRoute } from "next";
 import { appIcons, appIconSrc } from "@/lib/app-icons";
 import { siteConfig } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 const manifest = (): MetadataRoute.Manifest => ({
   background_color: "#ffffff",
   description: siteConfig.description,

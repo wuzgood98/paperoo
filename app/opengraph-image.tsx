@@ -8,6 +8,8 @@ import { ImageResponse } from "next/og";
 import { LogoGlyph } from "@/components/brand/logo-mark";
 import { siteConfig } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export const alt = siteConfig.title;
 
 export const size = {

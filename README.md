@@ -28,17 +28,18 @@ pnpm dev
 
 ## Scripts
 
-| Command          | Description                  |
-| ---------------- | ---------------------------- |
-| `pnpm dev`       | Start the Next.js dev server |
-| `pnpm build`     | Production build             |
-| `pnpm start`     | Serve the production build   |
-| `pnpm test`      | Run Vitest                   |
-| `pnpm typecheck` | TypeScript (`tsc --noEmit`)  |
-| `pnpm check`     | Ultracite lint/format check  |
-| `pnpm fix`       | Ultracite auto-fix           |
-| `pnpm lint`      | ESLint                       |
-| `pnpm format`    | Prettier on TypeScript files |
+| Command           | Description                    |
+| ----------------- | ------------------------------ |
+| `pnpm dev`        | Start the Next.js dev server   |
+| `pnpm build`      | Production build               |
+| `pnpm start`      | Serve the production build     |
+| `pnpm run deploy` | Build and deploy to Cloudflare |
+| `pnpm test`       | Run Vitest                     |
+| `pnpm typecheck`  | TypeScript (`tsc --noEmit`)    |
+| `pnpm check`      | Ultracite lint/format check    |
+| `pnpm fix`        | Ultracite auto-fix             |
+| `pnpm lint`       | ESLint                         |
+| `pnpm format`     | Prettier on TypeScript files   |
 
 ## Shortcuts
 
@@ -67,7 +68,7 @@ pnpm dev
 
 Next.js 16, React 19, pdf.js for rendering, pdf-lib for export, Tesseract.js for OCR, Tailwind CSS 4.
 
-Page views are counted with [Vercel Web Analytics](https://vercel.com/docs/analytics), which uses no cookies. It records which page was visited, never your files or their contents.
+Page views are counted with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/), which uses no cookies. It records which page was visited, never your files or their contents.
 
 ## Layout
 
@@ -79,6 +80,12 @@ lib/pdf/              Load, extract, export, print
 lib/ocr/              OCR session and search
 test/                 Vitest suites
 ```
+
+## Deploying
+
+`pnpm build` writes the whole site to `out/` as plain files, and Cloudflare Workers serves them. The setup is in `wrangler.jsonc`. To run your own copy, change the `name` and the domain under `routes` there, and set `NEXT_PUBLIC_APP_URL` to your address when you build.
+
+`pnpm run deploy` builds and deploys from your machine after you sign in with `pnpm wrangler login`.
 
 ## Contributing
 

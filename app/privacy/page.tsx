@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Privacy",
 };
 
-const LAST_UPDATED = "21 October 2026";
+const LAST_UPDATED = "23 December 2026";
 
 const Section = ({
   children,
@@ -72,11 +72,11 @@ const PrivacyPage = () => (
           We count page views with{" "}
           <a
             className="text-foreground underline underline-offset-4"
-            href="https://vercel.com/docs/analytics/privacy-policy"
+            href="https://www.cloudflare.com/web-analytics/"
             rel="noopener noreferrer"
             target="_blank"
           >
-            Vercel Web Analytics
+            Cloudflare Web Analytics
           </a>
           . It uses no cookies and records which page was visited, the referring
           site, and your general location and device type. It never sees your
@@ -89,15 +89,15 @@ const PrivacyPage = () => (
           The site is hosted on{" "}
           <a
             className="text-foreground underline underline-offset-4"
-            href="https://vercel.com/legal/privacy-policy"
+            href="https://www.cloudflare.com/privacypolicy/"
             rel="noopener noreferrer"
             target="_blank"
           >
-            Vercel
+            Cloudflare
           </a>
-          . Like any web host, Vercel handles the requests your browser makes to
-          load the site, which includes your IP address. Your PDFs are not part
-          of those requests.
+          . Like any web host, Cloudflare handles the requests your browser
+          makes to load the site, which includes your IP address. Your PDFs are
+          not part of those requests.
         </p>
       </Section>
 
