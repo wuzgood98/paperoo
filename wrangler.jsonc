@@ -13,5 +13,8 @@
     { "pattern": "www.paperoo.app", "custom_domain": true },
     { "pattern": "paperoo.app", "custom_domain": true },
   ],
+  // Branches other than main get their own workers.dev link to try changes on.
+  "preview_urls": true,
+  "previews": {},
   "dev": { "port": 3000 },
 }
