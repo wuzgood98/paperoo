@@ -85,7 +85,9 @@ test/                 Vitest suites
 
 `pnpm build` writes the whole site to `out/` as plain files, and Cloudflare Workers serves them. The setup is in `wrangler.jsonc`. To run your own copy, change the `name` and the domain under `routes` there, and set `NEXT_PUBLIC_APP_URL` to your address when you build.
 
-`pnpm run deploy` builds and deploys from your machine after you sign in with `pnpm wrangler login`.
+Cloudflare watches the GitHub repository. Merging to `main` runs the tests, builds, and deploys the live site. Other branches get their own preview link.
+
+To deploy by hand, sign in with `pnpm wrangler login` and run `pnpm run deploy`.
 
 ## Contributing
 
